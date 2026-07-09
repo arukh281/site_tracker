@@ -108,6 +108,17 @@ export async function toggleTask(fd: FormData) {
   refresh();
 }
 
+export async function setTaskNote(fd: FormData) {
+  const id = str(fd, "id");
+  if (!id) return;
+  const note = str(fd, "note");
+  await db().query(`update tasks set note = $1 where id = $2`, [
+    note || null,
+    id,
+  ] as never);
+  refresh();
+}
+
 export async function deleteTask(fd: FormData) {
   const id = str(fd, "id");
   if (!id) return;

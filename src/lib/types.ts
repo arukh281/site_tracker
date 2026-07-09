@@ -29,5 +29,6 @@ export type TaskRow = {
   id: string;
   name: string;
   done: boolean;
+  note: string | null;
   position: number;
 };

@@ -122,7 +122,7 @@ export async function getRoomHeader(roomId: string) {
 
 export async function listTasks(roomId: string): Promise<TaskRow[]> {
   return rows<TaskRow>(
-    `select id, name, done, position
+    `select id, name, done, note, position
      from tasks
      where room_id = $1
      order by position, created_at`,
